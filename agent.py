@@ -14,7 +14,7 @@ def get_distance() -> float:
     return robot.get_distance()
 
 def move_forward(speed: float, duration: float) -> str:
-    """Move the robot forward. speed is a number from 0.1 to 1.0. duration is in seconds, from 0.1 to 2."""
+    """Move the robot forward. speed is a number from 0.1 to 1.0. duration is in seconds, from 0.1 to 2. Distance moved in centimetres = speed * duration, so speed 0.5 for 1 second moves 50 cm."""
     if not (0 < speed <= 1.0):
         return "ERROR: speed must be between 0.1 and 1.0. Nothing was done."
     if not (0 < duration <= 2.0):
@@ -24,7 +24,8 @@ def move_forward(speed: float, duration: float) -> str:
     if distance - travel < MIN_DISTANCE:
         robot.stop()
         return f"BLOCKED: obstacle at {distance} cm, this move would get closer than {MIN_DISTANCE} cm. Did not move."
-    return robot.move_forward(speed, duration)
+    robot.move_forward(speed, duration)
+    return f"Moved forward {travel:.1f} cm."
 
 def rotate(angle: float) -> str:
     """Rotate the robot. angle is in degrees, from -180 to 180. Positive turns left, negative turns right."""
@@ -51,6 +52,8 @@ TOOLS = {
 
 SYSTEM_PROMPT = (
     "You control a small simulated robot. "
+    "Do exactly what the task asks and nothing more. "
+    "Never move or rotate unless the task asks you to. "
     "Always check get_distance before moving. "
     "Move in short steps. If the distance is below 30 cm, call stop. "
     "When the task is finished, reply in one short sentence."

@@ -6,7 +6,7 @@ import irsim
 import matplotlib.pyplot as plt
 import numpy as np
 
-SECONDS_TO_CM = 50     # speed 1.0 = 0.5 m/s
+SECONDS_TO_CM = 100     # speed 1.0 = 1.0 m/s
 RADIUS = 0.2           # metres, same as world.yaml
 SHOW = os.environ.get("HEADLESS") != "1"
 
